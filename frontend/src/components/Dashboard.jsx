@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  RadarChart, PolarGrid, PolarAngleAxis, Radar,
+  RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
 } from 'recharts'
 import CausalChainPanel from './CausalChainPanel'
 
@@ -18,13 +18,16 @@ const TIMELINE_DATA = [
   { time: '23:59', bullying: 43, depression: 38 },
 ]
 
+// Real per-category F1-scores (x100) of the trained model on the 9,062 held-out
+// tweets, from backend/ml/train_bullying.py. Unlike the rest of this dashboard,
+// these are measured results, not sample values.
 const RADAR_DATA = [
-  { subject: 'Insults', A: 82 },
-  { subject: 'Threats', A: 45 },
-  { subject: 'Exclusion', A: 63 },
-  { subject: 'Harassment', A: 71 },
-  { subject: 'Stalking', A: 38 },
-  { subject: 'Hate Speech', A: 55 },
+  { subject: 'Age 97', score: 97 },
+  { subject: 'Gender 88', score: 88 },
+  { subject: 'Religion 96', score: 96 },
+  { subject: 'Not cyberbullying 65', score: 65 },
+  { subject: 'Other 60', score: 60 },
+  { subject: 'Ethnicity 98', score: 98 },
 ]
 
 const CUSTOM_TOOLTIP = ({ active, payload, label }) => {
@@ -112,13 +115,14 @@ export default function Dashboard() {
 
         {/* Radar chart */}
         <div className="glass-card" style={{ padding: 28 }}>
-          <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>Bullying Type Breakdown</h3>
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>Relative severity index</p>
+          <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>Model Score by Category</h3>
+          <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>F1-score out of 100 · real test results</p>
           <ResponsiveContainer width="100%" height={200}>
             <RadarChart data={RADAR_DATA}>
               <PolarGrid stroke="rgba(99,179,237,0.1)" />
               <PolarAngleAxis dataKey="subject" tick={{ fill: '#7aa3c8', fontSize: 11 }} />
-              <Radar name="Severity" dataKey="A" stroke="#a855f7" fill="#a855f7" fillOpacity={0.2} strokeWidth={1.5} />
+              <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+              <Radar name="F1-score" dataKey="score" stroke="#a855f7" fill="#a855f7" fillOpacity={0.2} strokeWidth={1.5} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
