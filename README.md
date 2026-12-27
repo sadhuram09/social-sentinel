@@ -296,6 +296,14 @@ SocialSentinel is an academic project that supports human moderators. It should 
 
 If you or someone you know in India is struggling, Tele-MANAS offers free mental health support on **14416**.
 
+## Team
+
+| Name | GitHub | Presents |
+|---|---|---|
+| Sadhuram Agarwal | [@sadhuram09](https://github.com/sadhuram09) | Machine learning model and backend |
+| Satyam Raj | [@thesatyamraj](https://github.com/thesatyamraj) | Frontend, live feed, visualisation and hosting |
+| Rudraksh | [@Rudra3-spec](https://github.com/Rudra3-spec) | Dataset, text cleaning, results and limitations |
+
 ## References
 
 1. J. Wang, K. Fu and C.-T. Lu, "SOSNet: A Graph Convolutional Network Approach to Fine-Grained Cyberbullying Detection," *2020 IEEE International Conference on Big Data*, pp. 1699–1708. [Paper](https://people.cs.vt.edu/ctlu/Publication/2020/IEEE-BD-SOSNet-Wang.pdf) · [Dataset](https://ieee-dataport.org/open-access/fine-grained-balanced-cyberbullying-dataset)
