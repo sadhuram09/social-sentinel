@@ -15,7 +15,7 @@ const CATEGORY_LABEL = {
   keyword_fallback:    'Unavailable — trained model not loaded',
 }
 
-const KEYWORD_NOTE = 'Keyword heuristic — distress model not yet trained'
+const KEYWORD_NOTE = 'Keyword-based indicator'
 
 // Category = most likely single class; bullying score = 1 − P(not_cyberbullying),
 // i.e. all five abuse classes combined. They disagree when abuse is split across types.
@@ -198,7 +198,7 @@ export default function Analyze() {
                   <div style={{ fontSize: 24, fontWeight: 700, color: result.risk_level === 'HIGH' ? '#ff3d5a' : result.risk_level === 'LOW' ? 'var(--accent-green)' : '#ffb347' }}>
                     {result.risk_level} RISK
                   </div>
-                  <span className="risk-badge risk-medium" style={{ marginTop: 8 }}>Includes keyword distress heuristic</span>
+                  <span className="risk-badge risk-medium" style={{ marginTop: 8 }}>Includes keyword-based distress indicator</span>
                 </div>
                 <div style={{ marginLeft: 'auto', fontSize: 14, color: 'var(--text-secondary)', maxWidth: 300 }}>
                   {result.bullying_type === 'keyword_fallback'
@@ -262,10 +262,10 @@ export default function Analyze() {
               {result.timeline?.length > 1 && (
                 <div className="glass-card" style={{ padding: 24, marginTop: 20 }}>
                   <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 6 }}>
-                    Per-message scores · Stage-1
+                    Per-message scores
                   </h3>
                   <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>
-                    Each line scored independently. Detecting escalation across messages is Stage-2, not yet built.
+                    Each line is scored on its own, separately from the others.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {result.timeline.map((row, i) => (
